@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your Name | 3D visuals for cosmetic brands</title>
+<meta name="description" content="A scroll-driven 3D experience: we create visuals for cosmetic brands that help them grow.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#090d16;--ink:#f6f2f6;--mute:#a3abbb;--line:rgba(255,255,255,.1);--grad:linear-gradient(120deg,#38bdf8,#34d399);--on:#06121a;
+ --f:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;color-scheme:dark}
+body{font-family:var(--f);background:var(--bg);color:var(--ink);line-height:1.65;font-size:17px;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:3px solid #5cc8ff;outline-offset:3px}
+.bg{position:fixed;inset:0;z-index:-2;background:radial-gradient(ellipse at var(--bx,72%) 42%,hsl(var(--h,205) 75% 27%/.95),#090d16 70%);transition:background .2s}
+#gl{position:fixed;inset:0;width:100%;height:100%;z-index:-1}
+header{position:fixed;top:0;left:0;right:0;z-index:10;display:flex;justify-content:space-between;align-items:center;padding:18px 28px}
+.logo{font-weight:800;text-decoration:none;letter-spacing:-.02em;font-size:18px}
+.hn{display:flex;gap:18px;align-items:center}
+.hn a{text-decoration:none;font-size:15px;font-weight:500;color:var(--mute)}
+.hn a:hover{color:var(--ink)}
+.btn{display:inline-block;padding:14px 24px;border-radius:999px;background:var(--grad);color:var(--on);text-decoration:none;font-weight:700;font-size:16px;margin:0 10px 10px 0;transition:transform .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.ghost{background:rgba(255,255,255,.04);color:var(--ink);border:1px solid rgba(255,255,255,.28)}
+.hn .btn{padding:10px 18px;margin:0;font-size:15px;color:var(--on)}
+main{position:relative;z-index:2}
+.s{min-height:100vh;display:flex;align-items:center;padding:110px 7vw 70px}
+.s.r{justify-content:flex-end}.s.c{justify-content:center;text-align:center}
+.box{max-width:480px;opacity:0;transform:translateY(34px);transition:opacity .9s,transform .9s cubic-bezier(.2,.7,.2,1)}
+.s.in .box{opacity:1;transform:none}
+h1,h2{letter-spacing:-.035em;line-height:1.05;font-weight:800}
+h1{font-size:clamp(38px,5.4vw,70px)}
+h2{font-size:clamp(32px,4.4vw,56px)}
+.box p{color:var(--mute);font-size:19px;margin:20px 0 30px}
+.sw{display:flex;gap:12px;margin-bottom:6px}
+.sw button{width:38px;height:38px;border-radius:50%;border:2px solid rgba(255,255,255,.8);cursor:pointer;padding:0;transition:transform .2s}
+.sw button:hover{transform:scale(1.15)}
+.scroll{position:absolute;left:7vw;bottom:34px;font-size:13px;color:var(--mute)}
+.dots{position:fixed;right:20px;top:50%;transform:translateY(-50%);z-index:10;display:flex;flex-direction:column;gap:12px}
+.dots a{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.3);transition:.3s}
+.dots a.on{background:#fff;transform:scale(1.5)}
+.prog{position:fixed;top:0;left:0;height:3px;width:0;background:var(--grad);z-index:30}
+@media (max-width:820px){
+ header{padding:14px 18px}.hn a:not(.btn){display:none}
+ .s{align-items:flex-end;padding:90px 22px 44px}.s.r,.s.c{justify-content:flex-start;text-align:left}
+ .box{background:linear-gradient(0deg,rgba(9,13,22,.88) 60%,rgba(9,13,22,0));padding:46px 4px 0;max-width:none}
+ .box p{font-size:17px;margin:14px 0 22px}.dots{display:none}.scroll{display:none}
+}
+.s.g{justify-content:center}
+.box.wide{max-width:1040px;width:100%}
+.box.wide p{max-width:56ch}
+.fr{margin:0;border:1px solid var(--line);border-radius:26px;overflow:hidden;background:rgba(9,13,22,.55);backdrop-filter:blur(6px)}
+.fr .m{aspect-ratio:16/9;background:radial-gradient(ellipse at 50% 40%,#2b3f7a 0,#141c35 60%,#0a0e18 100%)}
+.fr img,.fr video{display:block;width:100%;height:100%;object-fit:cover}
+.fr figcaption{padding:14px 20px;font-size:15px;color:var(--mute);border-top:1px solid var(--line)}
+.fr b{color:var(--ink)}
+.ani{display:grid;grid-template-columns:.75fr 1.25fr;gap:44px;align-items:center}
+.flip .tx{order:2}.flip .ani{grid-template-columns:1.25fr .75fr}
+.no{display:block;font-size:14px;color:var(--mute);margin-bottom:12px}
+.ani h2{font-size:clamp(28px,3.6vw,46px)}
+.ani p{font-size:18px}
+@media (max-width:820px){.ani,.flip .ani{grid-template-columns:1fr;gap:20px}.flip .tx{order:0}}
+.pj{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.pj figure{position:relative;margin:0;aspect-ratio:4/5;border-radius:22px;overflow:hidden;border:1px solid var(--line);background:radial-gradient(ellipse at 50% 35%,#2b3f7a 0,#141c35 60%,#0a0e18 100%)}
+.pj img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.pj figure:hover img{transform:scale(1.05)}
+.pj figcaption{position:absolute;left:0;right:0;bottom:0;padding:56px 18px 16px;background:linear-gradient(0deg,rgba(9,13,22,.92),transparent)}
+.pj b{display:block;font-size:18px;letter-spacing:-.01em}.pj span{color:var(--mute);font-size:14px}
+@media (max-width:980px){.pj{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:820px){.s.g{align-items:center}.box.wide{background:none;padding:0}}
+@media (max-width:560px){.pj{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.box{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="prog" id="prog"></div>
+<div class="bg" id="bg"></div>
+<canvas id="gl" aria-hidden="true"></canvas>
+<header>
+  <a class="logo" href="#s0">Your Name</a>
+  <nav class="hn"><a href="#projects">Projects</a><a href="#about">About</a><a class="btn" href="#contact">Book an appointment</a></nav>
+</header>
+<nav class="dots" id="dots" aria-label="Sections"></nav>
+
+<main>
+  <section class="s" id="s0"><div class="box">
+    <h1>We create visuals for your brand that help it grow.</h1>
+    <p>3D renders and animations for cosmetic brands. Scroll to explore.</p>
+    <a class="btn" href="#contact">Message us</a><a class="btn ghost" href="#projects">See our work</a></div>
+    <span class="scroll">Scroll to explore</span></section>
+
+  <section class="s r" id="s1"><div class="box">
+    <h2>Every detail, built to feel real.</h2>
+    <p>Glass, liquid, gloss and soft light, matched to your real product, so customers can almost feel it.</p></div></section>
+
+  <section class="s" id="s2"><div class="box">
+    <h2>Your colours. Your mood.</h2>
+    <p>One product, any shade or finish. Try a colour and see how the whole scene changes.</p>
+    <div class="sw" id="sw"></div></div></section>
+
+  <section class="s r" id="s3"><div class="box">
+    <h2>Motion that sells.</h2>
+    <p>Turntables and short product videos for ads, reels and your store page. Movement holds attention.</p></div></section>
+
+  <section class="s g" id="render"><div class="box wide">
+    <h2>Render</h2>
+    <p>Glass, liquid, gloss and soft light, built to match your real product.</p>
+    <figure class="fr">
+      <!-- Put your image at renders/render.webp -->
+      <div class="m"><img src="renders/render.webp" alt="3D render of a cosmetic product" loading="lazy" onerror="this.style.display='none'"></div>
+      <figcaption><b>Your product name.</b> Replace this line with a short description.</figcaption>
+    </figure></div></section>
+
+  <section class="s g" id="animation"><div class="box wide"><div class="ani">
+    <div class="tx"><span class="no">Animation 1 of 4</span>
+      <h2>Serum turntable</h2>
+      <p>A slow 360 turn that shows the glass, the liquid and every edge of the bottle.</p></div>
+    <figure class="fr">
+      <!-- Put your video at renders/animation-1.mp4 (16:9, under 15 MB). It plays by itself when this section comes into view. -->
+      <div class="m"><video controls muted loop playsinline preload="metadata" data-view><source src="renders/animation-1.mp4" type="video/mp4"></video></div>
+      <figcaption><b>Your product name.</b> Replace this line with a short description.</figcaption>
+    </figure></div></div></section>
+
+  <section class="s g flip" id="animation-2"><div class="box wide"><div class="ani">
+    <div class="tx"><span class="no">Animation 2 of 4</span>
+      <h2>Cream jar reveal</h2>
+      <p>The lid lifts and the texture of the cream comes into view.</p></div>
+    <figure class="fr">
+      <!-- Put your video at renders/animation-2.mp4 (16:9, under 15 MB). It plays by itself when this section comes into view. -->
+      <div class="m"><video controls muted loop playsinline preload="metadata" data-view><source src="renders/animation-2.mp4" type="video/mp4"></video></div>
+      <figcaption><b>Your product name.</b> Replace this line with a short description.</figcaption>
+    </figure></div></div></section>
+
+  <section class="s g" id="animation-3"><div class="box wide"><div class="ani">
+    <div class="tx"><span class="no">Animation 3 of 4</span>
+      <h2>Lipstick ad</h2>
+      <p>Short, bold motion made for reels and social media ads.</p></div>
+    <figure class="fr">
+      <!-- Put your video at renders/animation-3.mp4 (16:9, under 15 MB). It plays by itself when this section comes into view. -->
+      <div class="m"><video controls muted loop playsinline preload="metadata" data-view><source src="renders/animation-3.mp4" type="video/mp4"></video></div>
+      <figcaption><b>Your product name.</b> Replace this line with a short description.</figcaption>
+    </figure></div></div></section>
+
+  <section class="s g flip" id="animation-4"><div class="box wide"><div class="ani">
+    <div class="tx"><span class="no">Animation 4 of 4</span>
+      <h2>Perfume spin</h2>
+      <p>Light slides across the glass for a premium store-page loop.</p></div>
+    <figure class="fr">
+      <!-- Put your video at renders/animation-4.mp4 (16:9, under 15 MB). It plays by itself when this section comes into view. -->
+      <div class="m"><video controls muted loop playsinline preload="metadata" data-view><source src="renders/animation-4.mp4" type="video/mp4"></video></div>
+      <figcaption><b>Your product name.</b> Replace this line with a short description.</figcaption>
+    </figure></div></div></section>
+
+  <section class="s g" id="projects"><div class="box wide">
+    <h2>Projects</h2>
+    <p>A selection of cosmetic products we have brought to life.</p>
+    <div class="pj">
+      <!-- TO ADD MORE: copy one whole <figure> ... </figure> block and change the image name and text -->
+      <figure><img src="renders/project-1.webp" alt="Project 1" loading="lazy" onerror="this.style.display='none'"><figcaption><b>Project name 1</b><span>Serum bottle</span></figcaption></figure>
+      <figure><img src="renders/project-2.webp" alt="Project 2" loading="lazy" onerror="this.style.display='none'"><figcaption><b>Project name 2</b><span>Cream jar</span></figcaption></figure>
+      <figure><img src="renders/project-3.webp" alt="Project 3" loading="lazy" onerror="this.style.display='none'"><figcaption><b>Project name 3</b><span>Lipstick</span></figcaption></figure>
+      <figure><img src="renders/project-4.webp" alt="Project 4" loading="lazy" onerror="this.style.display='none'"><figcaption><b>Project name 4</b><span>Perfume</span></figcaption></figure>
+      <figure><img src="renders/project-5.webp" alt="Project 5" loading="lazy" onerror="this.style.display='none'"><figcaption><b>Project name 5</b><span>Palette</span></figcaption></figure>
+      <figure><img src="renders/project-6.webp" alt="Project 6" loading="lazy" onerror="this.style.display='none'"><figcaption><b>Project name 6</b><span>Tube</span></figcaption></figure>
+    </div></div></section>
+
+  <section class="s" id="about"><div class="box">
+    <h2>Hi, I'm Your Name.</h2>
+    <p>I'm a 3D artist who makes product visuals for cosmetic brands. I work in Blender and care about the small details that make a render feel real.</p></div></section>
+
+  <section class="s c" id="contact"><div class="box">
+    <h2>Let's talk about your brand.</h2>
+    <p>Message us to chat, or book an appointment and we will go through your project together.</p>
+    <a class="btn" href="https://wa.me/920000000000">Message on WhatsApp</a><a class="btn ghost" href="https://calendly.com/yourname">Book an appointment</a><a class="btn ghost" href="mailto:you@example.com">Email us</a></div></section>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/DRACOLoader.js"></script>
+<script>
+(function(){
+var rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+var secs=[].slice.call(document.querySelectorAll('.s')),N=secs.length;
+
+/* page chrome: progress, dots, reveal */
+var pg=document.getElementById('prog'),dots=document.getElementById('dots'),bg=document.getElementById('bg');
+secs.forEach(function(s,i){var a=document.createElement('a');a.href='#'+s.id;a.setAttribute('aria-label','Section '+(i+1));dots.appendChild(a)});
+var da=[].slice.call(dots.children);
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)e.target.classList.add('in')})},{rootMargin:'-15% 0px -15% 0px',threshold:0});
+secs.forEach(function(s){io.observe(s)});
+
+/* play each animation only while it is on screen */
+var vio=new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target;if(e.isIntersecting){var p=v.play();if(p&&p.catch)p.catch(function(){})}else v.pause()})},{threshold:.4});
+[].slice.call(document.querySelectorAll('video[data-view]')).forEach(function(v){vio.observe(v)});
+
+/* the 3D scene */
+var cvs=document.getElementById('gl');
+var T=window.THREE,r=null;
+if(T){try{r=new T.WebGLRenderer({canvas:cvs,antialias:true,alpha:true})}catch(e){r=null}}
+var K=[ /* one keyframe per section: spin, x, y, camera distance, liquid colour, background hue, glow position, scale (0 = bottle steps aside while you browse the work) */
+ {ry:.5,x:1.8,y:0,d:11,c:'#ff7ab8',h:205,bx:72,s:1},
+ {ry:2.3,x:-1.8,y:-.2,d:7.2,c:'#ff7ab8',h:228,bx:28,s:1},
+ {ry:3.8,x:1.8,y:0,d:10,c:'#38bdf8',h:190,bx:72,s:1},
+ {ry:5.6,x:-1.8,y:.1,d:9.5,c:'#fbbf24',h:35,bx:28,s:1},
+ {ry:6.4,x:0,y:0,d:11,c:'#38bdf8',h:200,bx:50,s:0},
+ {ry:6.8,x:0,y:0,d:11,c:'#a78bfa',h:255,bx:50,s:0},
+ {ry:7.2,x:0,y:0,d:11,c:'#38bdf8',h:230,bx:50,s:0},
+ {ry:7.6,x:0,y:0,d:11,c:'#f472b6',h:290,bx:50,s:0},
+ {ry:8,x:0,y:0,d:11,c:'#fbbf24',h:215,bx:50,s:0},
+ {ry:8.4,x:0,y:0,d:11,c:'#ff7ab8',h:300,bx:50,s:0},
+ {ry:9.2,x:1.8,y:0,d:10.5,c:'#34d399',h:155,bx:72,s:1},
+ {ry:10.8,x:0,y:-.1,d:13,c:'#ff7ab8',h:285,bx:50,s:1}];
+var pick=null,sw=document.getElementById('sw');
+[['#ff7ab8','Rose'],['#38bdf8','Aqua'],['#fbbf24','Gold'],['#34d399','Mint'],['#c084fc','Violet']].forEach(function(c){var b=document.createElement('button');b.style.background=c[0];b.title=c[1];b.setAttribute('aria-label',c[1]);b.onclick=function(){pick=c[0]};sw.appendChild(b)});
+
+var mobile=function(){return innerWidth<820};
+var cur={ry:K[0].ry,x:K[0].x,y:0,d:K[0].d,h:K[0].h,bx:K[0].bx,s:1},col=null,liq=null;
+
+if(r){
+ r.setPixelRatio(Math.min(devicePixelRatio,2));r.outputEncoding=T.sRGBEncoding;r.toneMapping=T.ACESFilmicToneMapping;r.toneMappingExposure=1.15;
+ var sc=new T.Scene(),cam=new T.PerspectiveCamera(30,1,.1,100);
+ var env=new T.Scene();env.background=new T.Color(0x070a12);
+ function box(c,k,w,h,x,y,z){var m=new T.Mesh(new T.PlaneGeometry(w,h),new T.MeshBasicMaterial({color:new T.Color(c).multiplyScalar(k),side:T.DoubleSide}));m.position.set(x,y,z);m.lookAt(0,0,0);env.add(m)}
+ box(0xffffff,7,9,3,0,6,3);box(0x38bdf8,6,3,9,-7,1,2);box(0xd946ef,6,3,9,7,0,-1);box(0x34d399,3,7,2,0,-4,5);box(0xffffff,4,7,7,0,1,-8);
+ var pm=new T.PMREMGenerator(r);sc.environment=pm.fromScene(env,.02).texture;pm.dispose();
+ function lathe(p,m){return new T.Mesh(new T.LatheGeometry(p.map(function(a){return new T.Vector2(a[0],a[1])}),96),m)}
+ var holder=new T.Group(),g=new T.Group();holder.add(g);sc.add(holder);
+ g.add(lathe([[0,-1.6],[.8,-1.6],[1,-1.55],[1.1,-1.4],[1.12,-1.2],[1.12,.7],[1.04,.98],[.7,1.2],[.42,1.36],[.38,1.7],[.34,1.7]],
+  new T.MeshPhysicalMaterial({color:0xffffff,metalness:0,roughness:.03,transmission:1,ior:1.5,clearcoat:1,clearcoatRoughness:0,envMapIntensity:1.5,side:T.DoubleSide})));
+ liq=lathe([[0,-1.46],[.9,-1.46],[1.02,-1.36],[1.05,-1.2],[1.05,.42],[.98,.6],[0,.6]],new T.MeshPhysicalMaterial({color:0xff7ab8,roughness:.12,transmission:.4,clearcoat:1,envMapIntensity:1.2}));g.add(liq);
+ var gold=new T.MeshStandardMaterial({color:0xe9c46a,metalness:1,roughness:.2,envMapIntensity:1.4});
+ var cap=new T.Mesh(new T.CylinderGeometry(.46,.46,1,64),gold);cap.position.y=2.15;g.add(cap);
+ var col2=new T.Mesh(new T.CylinderGeometry(.5,.5,.14,64),gold);col2.position.y=1.66;g.add(col2);
+ var ped=new T.Mesh(new T.CylinderGeometry(1.9,2,.16,96),new T.MeshStandardMaterial({color:0x101523,metalness:.7,roughness:.12}));ped.position.y=-1.7;g.add(ped);
+ var ring=new T.Mesh(new T.TorusGeometry(2.15,.025,16,128),new T.MeshBasicMaterial({color:0x38bdf8}));ring.rotation.x=Math.PI/2;ring.position.y=-1.6;g.add(ring);
+ var l1=new T.PointLight(0x38bdf8,1.1,0);l1.position.set(-4,2,4);sc.add(l1);
+ var l2=new T.PointLight(0xff7ab8,1.1,0);l2.position.set(4,-1,3);sc.add(l2);
+ col=new T.Color(K[0].c);
+ /* if the visitor has a real Blender model, show it instead of the sample bottle */
+ if(T.GLTFLoader){var gl=new T.GLTFLoader();
+  if(T.DRACOLoader){var dl=new T.DRACOLoader();dl.setDecoderPath('https://www.gstatic.com/draco/versioned/decoders/1.4.1/');gl.setDRACOLoader(dl)}
+  gl.load('renders/product.glb',function(x){var m=x.scene,b=new T.Box3().setFromObject(m),sz=b.getSize(new T.Vector3()),c=b.getCenter(new T.Vector3()),k=4.2/Math.max(sz.x,sz.y,sz.z),w=new T.Group();
+   m.position.sub(c);w.add(m);w.scale.setScalar(k);w.position.y=.4;holder.remove(g);holder.add(w);g=w;liq=null},undefined,function(){});}
+ function size(){var w=innerWidth,h=innerHeight;r.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}
+ addEventListener('resize',size);size();
+}
+
+function sm(t){return t*t*(3-2*t)}
+var last=0,spin=0,C=[];
+function meas(){C=secs.map(function(e){return e.offsetTop+e.offsetHeight/2})}
+meas();addEventListener('resize',meas);addEventListener('load',meas);setInterval(meas,1500);
+function frame(t){
+ requestAnimationFrame(frame);
+ var d=document.documentElement,max=d.scrollHeight-d.clientHeight,p=max>0?d.scrollTop/max:0;
+ pg.style.width=p*100+'%';
+ var y=scrollY+innerHeight/2,i=0;
+ while(i<N-2&&y>=C[i+1])i++;
+ var u=sm(Math.min(1,Math.max(0,(y-C[i])/(C[i+1]-C[i])))),a=K[i],b=K[i+1],mb=mobile(),near=u<.5?i:i+1;
+ function L(k){return a[k]+(b[k]-a[k])*u}
+ da.forEach(function(e,j){e.className=j===near?'on':''});
+ var tgt={ry:L('ry'),x:mb?0:L('x'),y:L('y')+(mb?1.25:0),d:L('d')*(mb?1.18:1),h:L('h'),bx:mb?50:L('bx'),s:L('s')};
+ for(var k in tgt)cur[k]+=(tgt[k]-cur[k])*.08;
+ bg.style.setProperty('--h',cur.h.toFixed(1));bg.style.setProperty('--bx',cur.bx.toFixed(1)+'%');
+ if(!r)return;
+ var ca=new T.Color(pick&&near===2?pick:a.c),cb=new T.Color(pick&&near===2?pick:b.c);
+ col.lerp(ca.lerp(cb,u),.1);
+ if(liq)liq.material.color.copy(col);
+ l1.color.copy(col);
+ if(!rm)spin+=.0035;
+ holder.scale.setScalar(Math.max(cur.s,.0001));holder.visible=cur.s>.01;
+ holder.rotation.y=cur.ry+spin;holder.position.set(cur.x,cur.y+Math.sin(t*.0012)*.07,0);
+ ring.rotation.z=t*.0004;
+ cam.position.set(0,.5,cur.d);cam.lookAt(0,.4,0);
+ r.render(sc,cam);
+}
+requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>

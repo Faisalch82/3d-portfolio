@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your Name | Visuals that grow your cosmetic brand</title>
+<meta name="description" content="We create 3D visuals for cosmetic brands that help them grow. Message us or book an appointment.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#090d16; --surface:#101523; --surface2:#172033; --ink:#f6f2f6; --mute:#9d94a3; --line:rgba(255,255,255,.09);
+  --accent:#5cc8ff; --accent2:#7c6cff; --grad:linear-gradient(120deg,#38bdf8 0%,#34d399 100%); --onaccent:#06121a;
+  --f:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;color-scheme:dark}
+body{font-family:var(--f);background:var(--bg);color:var(--ink);line-height:1.65;font-size:17px;-webkit-font-smoothing:antialiased}
+img,video{display:block;max-width:100%}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+
+/* header */
+header{position:sticky;top:0;z-index:10;background:rgba(9,13,22,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;justify-content:space-between;height:68px}
+.logo{font-weight:800;text-decoration:none;letter-spacing:-.02em;font-size:18px}
+nav{display:flex;align-items:center;gap:26px}
+nav a{text-decoration:none;color:var(--mute);font-size:15px;font-weight:500}
+nav a:hover{color:var(--ink)}
+nav a.cta{color:var(--onaccent);background:var(--grad);padding:10px 18px;border-radius:999px;font-weight:600}
+
+.btn{display:inline-block;padding:15px 26px;border-radius:999px;background:var(--grad);color:var(--onaccent);text-decoration:none;font-weight:700;font-size:16px;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 30px -8px rgba(56,189,248,.5)}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid rgba(255,255,255,.25)}
+.btn.ghost:hover{border-color:var(--ink);box-shadow:none}
+.row{display:flex;flex-wrap:wrap;gap:12px}
+
+/* hero */
+.hero{position:relative;padding:110px 0 96px;overflow:hidden}
+.hero::before{content:"";position:absolute;width:640px;height:640px;right:-180px;top:-200px;background:radial-gradient(circle,rgba(99,102,241,.4),transparent 65%);filter:blur(10px);animation:drift 18s ease-in-out infinite alternate;pointer-events:none}
+.hero::after{content:"";position:absolute;width:520px;height:520px;left:-200px;bottom:-260px;background:radial-gradient(circle,rgba(52,211,153,.24),transparent 65%);pointer-events:none}
+.hero{min-height:min(88vh,780px);display:flex;align-items:center}
+.hero .wrap{position:relative;z-index:1;width:100%}
+.hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
+.orbs{position:absolute;inset:0;overflow:hidden;z-index:0;pointer-events:none}
+.orbs span{position:absolute;bottom:-160px;left:var(--l);width:var(--s);height:var(--s);border-radius:50%;opacity:0;
+  background:radial-gradient(circle at 30% 28%,rgba(255,255,255,.7),rgba(56,189,248,.45) 32%,rgba(99,102,241,.3) 68%,rgba(99,102,241,0) 72%);
+  box-shadow:0 0 70px rgba(56,189,248,.3);animation:rise var(--d) linear var(--t) infinite}
+@keyframes rise{0%{transform:translate(0,0);opacity:0}12%{opacity:.95}50%{transform:translate(34px,-420px)}88%{opacity:.95}100%{transform:translate(-26px,-900px);opacity:0}}
+.sweep{position:absolute;width:900px;height:900px;left:50%;top:50%;margin:-450px 0 0 -450px;z-index:0;pointer-events:none;
+  background:conic-gradient(from 0deg,transparent 0 55%,rgba(99,102,241,.2) 70%,rgba(56,189,248,.24) 84%,rgba(52,211,153,.18) 94%,transparent 100%);animation:turn 22s linear infinite}
+@keyframes turn{to{transform:rotate(360deg)}}
+.orbs span:nth-child(4n+2){background:radial-gradient(circle at 30% 28%,rgba(255,255,255,.7),rgba(217,70,239,.5) 34%,rgba(160,40,200,.3) 68%,rgba(160,40,200,0) 72%);box-shadow:0 0 70px rgba(217,70,239,.35)}
+.orbs span:nth-child(4n+3){background:radial-gradient(circle at 30% 28%,rgba(255,255,255,.7),rgba(251,191,36,.5) 34%,rgba(245,130,30,.3) 68%,rgba(245,130,30,0) 72%);box-shadow:0 0 70px rgba(251,191,36,.35)}
+.orbs span:nth-child(4n){background:radial-gradient(circle at 30% 28%,rgba(255,255,255,.7),rgba(52,211,153,.45) 34%,rgba(20,150,110,.28) 68%,rgba(20,150,110,0) 72%);box-shadow:0 0 70px rgba(52,211,153,.3)}
+.veil{position:absolute;inset:0;z-index:0;background:linear-gradient(90deg,rgba(9,13,22,.62) 0%,rgba(9,13,22,.3) 55%,rgba(9,13,22,.05) 100%),linear-gradient(0deg,var(--bg) 0%,transparent 28%)}
+@keyframes drift{to{transform:translate(-60px,50px)}}
+.hl{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+h1{font-size:clamp(38px,6vw,72px);line-height:1.05;letter-spacing:-.035em;font-weight:800;max-width:17ch}
+.hero p{margin:26px 0 38px;max-width:52ch;color:var(--mute);font-size:20px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:44px}
+.chips span{padding:8px 16px;border:1px solid var(--line);border-radius:999px;color:var(--mute);font-size:14.5px;background:rgba(255,255,255,.03)}
+
+/* sections */
+section{padding:84px 0}
+h2{font-size:clamp(30px,4.4vw,48px);letter-spacing:-.03em;line-height:1.08;font-weight:700;margin-bottom:12px}
+.lead{color:var(--mute);max-width:56ch;margin-bottom:40px;font-size:18px}
+
+/* services: one panel with hairline dividers */
+.services{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line);border-radius:24px;background:var(--surface);overflow:hidden}
+.services div{padding:34px 30px}
+.services div+div{border-left:1px solid var(--line)}
+.services div{position:relative}
+.services div::before{content:"";position:absolute;left:30px;top:0;width:46px;height:4px;border-radius:0 0 4px 4px;background:var(--grad)}
+.services div:nth-child(2)::before{background:linear-gradient(120deg,#d946ef,#f0abfc)}
+.services div:nth-child(3)::before{background:linear-gradient(120deg,#fbbf24,#fde68a)}
+.services b{display:block;font-size:20px;margin-bottom:8px;letter-spacing:-.01em}
+.services span{color:var(--mute);font-size:16px}
+
+/* media frames */
+.frame{border:1px solid var(--line);border-radius:26px;overflow:hidden;background:var(--surface);box-shadow:0 40px 80px -40px rgba(56,189,248,.28)}
+.media{aspect-ratio:16/9;background:radial-gradient(ellipse at 50% 40%,#1d2a4a 0,#101627 55%,#0a0e18 100%)}
+.frame img,.frame video{width:100%;height:100%;object-fit:cover}
+.frame p{padding:16px 22px;font-size:15px;color:var(--mute);border-top:1px solid var(--line)}
+.frame b{color:var(--ink);font-weight:600}
+
+/* projects gallery: add as many cards as you like, the grid adjusts itself */
+.projects{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.project{position:relative;aspect-ratio:4/5;border-radius:22px;overflow:hidden;border:1px solid var(--line);background:radial-gradient(ellipse at 50% 35%,#1d2a4a 0,#101627 58%,#0a0e18 100%)}
+.project img,.project video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
+.project:hover img,.project:hover video{transform:scale(1.05)}
+.project figcaption{position:absolute;left:0;right:0;bottom:0;padding:56px 20px 18px;background:linear-gradient(0deg,rgba(9,13,22,.9),transparent)}
+.project b{display:block;font-size:18px;letter-spacing:-.01em}
+.project span{color:var(--mute);font-size:14px}
+@media (max-width:980px){.projects{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:560px){.projects{grid-template-columns:1fr}}
+
+/* process: a real sequence, so numbers are used */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;list-style:none;padding:0;counter-reset:s}
+.steps li{counter-increment:s;color:var(--mute);font-size:16px}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--grad);border:0;color:#06121a;font-weight:800;margin-bottom:16px}
+.steps b{display:block;color:var(--ink);font-size:19px;margin-bottom:4px}
+
+.steps li:nth-child(2)::before{background:linear-gradient(135deg,#d946ef,#f0abfc)}
+.steps li:nth-child(3)::before{background:linear-gradient(135deg,#fbbf24,#fde68a)}
+.steps li:nth-child(4)::before{background:linear-gradient(135deg,#a78bfa,#c4b5fd)}
+.project:hover{border-color:rgba(56,189,248,.6)}
+/* contact */
+.panel{position:relative;border-radius:30px;padding:64px 40px;background:linear-gradient(135deg,#1e3a8a 0%,#5b3fd1 55%,#a02fc4 100%);border:1px solid var(--line);overflow:hidden}
+.panel::before{content:"";position:absolute;width:420px;height:420px;right:-120px;top:-160px;background:radial-gradient(circle,rgba(56,189,248,.3),transparent 65%);pointer-events:none}
+.panel>*{position:relative}
+.panel .lead{margin-bottom:30px}
+
+footer{padding:40px 0 48px;border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+
+@media (max-width:820px){
+  .hero{padding:64px 0 56px}
+  section{padding:60px 0}
+  .services{grid-template-columns:1fr}
+  .services div+div{border-left:0;border-top:1px solid var(--line)}
+  .steps{grid-template-columns:1fr 1fr}
+  nav a:not(.cta){display:none}
+  .panel{padding:44px 24px}
+}
+@media (max-width:820px){.veil{background:linear-gradient(0deg,rgba(9,13,22,.7),rgba(9,13,22,.45))}}
+@media (prefers-reduced-motion:reduce){.project img,.project video{transition:none}.project:hover img,.project:hover video{transform:none}.hero-video{display:none}.orbs span{animation:none;opacity:.5;bottom:20%}.sweep{animation:none}.hero::before{animation:none}html{scroll-behavior:auto}.btn{transition:none}}
+
+/* ---- v2: 3D stage, marquee, reveal, spotlight ---- */
+h1{font-size:clamp(36px,4.8vw,64px);max-width:15ch}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:10px;align-items:center}
+.stage3d{position:relative;height:min(64vh,560px);min-height:380px;touch-action:pan-y;cursor:grab;background:radial-gradient(closest-side,rgba(56,189,248,.2),transparent 72%)}
+.stage3d:active{cursor:grabbing}
+.stage3d canvas{display:block;width:100%!important;height:100%!important}
+.hint{position:absolute;left:0;right:0;bottom:2px;text-align:center;font-size:13px;color:var(--mute);pointer-events:none}
+.sw{position:absolute;right:6px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:10px}
+.sw button{width:26px;height:26px;border-radius:50%;border:2px solid rgba(255,255,255,.75);cursor:pointer;padding:0;transition:transform .2s}
+.sw button:hover{transform:scale(1.18)}
+.prog{position:fixed;top:0;left:0;height:3px;width:0;background:var(--grad);z-index:30}
+.rv{opacity:0;transform:translateY(30px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+.project::after,.services div::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(320px circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.13),transparent 60%)}
+.project:hover::after,.services div:hover::after{opacity:1}
+@media (max-width:820px){.hero-grid{grid-template-columns:1fr}.stage3d{height:46vh;min-height:340px}}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}}
+
+/* ---- 3D viewer ---- */
+.vbox{position:relative;aspect-ratio:16/9;background:radial-gradient(ellipse at 50% 40%,#1d2a4a 0,#101627 58%,#0a0e18 100%)}
+.vcanvas{position:absolute;inset:0;cursor:grab}
+.vcanvas:active{cursor:grabbing}
+.vcanvas canvas{display:block;width:100%!important;height:100%!important;touch-action:none}
+.vmsg{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:24px;color:var(--mute);pointer-events:none}
+.vmsg b{color:var(--ink)}
+.vbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:14px 18px;border-top:1px solid var(--line)}
+.vbar button{font:inherit;font-size:14.5px;font-weight:600;color:var(--ink);background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:999px;padding:9px 16px;cursor:pointer}
+.vbar button:hover{border-color:var(--accent)}
+.vbar .tip{margin-left:auto;font-size:14px;color:var(--mute)}
+.ar{background:var(--grad)!important;color:var(--onaccent)!important;border:0!important}
+#vwrap:fullscreen{background:var(--bg);display:flex;flex-direction:column;border-radius:0}
+#vwrap:fullscreen .vbox{flex:1;aspect-ratio:auto}
+@media (max-width:820px){.vbox{aspect-ratio:4/5}.vbar .tip{display:none}}
+
+/* ---- about ---- */
+.about{display:grid;grid-template-columns:.8fr 1.2fr;gap:56px;align-items:center}
+.me{position:relative;aspect-ratio:4/5;border-radius:28px;overflow:hidden;border:1px solid var(--line);background:radial-gradient(ellipse at 50% 35%,#2b3f7a 0,#141c35 60%,#0a0e18 100%);box-shadow:0 40px 80px -40px rgba(56,189,248,.3)}
+.me img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.me span{position:absolute;inset:0;display:grid;place-items:center;color:var(--mute);font-size:15px}
+.about p{color:var(--mute);margin-bottom:16px;max-width:58ch}
+.about p.big{color:var(--ink);font-size:21px;line-height:1.5;font-weight:500}
+.tags{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.tags span{padding:8px 16px;border:1px solid var(--line);border-radius:999px;color:var(--ink);font-size:14.5px;background:rgba(255,255,255,.04)}
+@media (max-width:820px){.about{grid-template-columns:1fr;gap:32px}.me{max-width:340px}}
+</style>
+</head>
+<body>
+<div class="prog" id="prog"></div>
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="#top">Your Name</a>
+    <nav><a href="#render">Render</a><a href="#animation">Animation</a><a href="#viewer">3D Viewer</a><a href="#projects">Projects</a><a href="#process">Process</a><a href="#about">About</a><a class="cta" href="#contact">Book an appointment</a></nav>
+  </div>
+</header>
+
+<main id="top">
+  <div class="hero">
+    <!-- Autoplay background: uses the same renders/animation.mp4, no extra upload needed -->
+    <video class="hero-video" autoplay muted loop playsinline preload="auto" aria-hidden="true"><source src="renders/animation.mp4" type="video/mp4"></video>
+    <div class="orbs" aria-hidden="true">
+      <span style="--l:6%;--s:90px;--d:14s;--t:-2s"></span>
+      <span style="--l:20%;--s:46px;--d:11s;--t:-7s"></span>
+      <span style="--l:34%;--s:130px;--d:18s;--t:-11s"></span>
+      <span style="--l:50%;--s:60px;--d:12s;--t:-4s"></span>
+      <span style="--l:63%;--s:100px;--d:16s;--t:-9s"></span>
+      <span style="--l:76%;--s:38px;--d:10s;--t:-1s"></span>
+      <span style="--l:86%;--s:150px;--d:20s;--t:-13s"></span>
+      <span style="--l:93%;--s:70px;--d:13s;--t:-6s"></span>
+    </div>
+    <div class="sweep" aria-hidden="true"></div>
+    <div class="veil" aria-hidden="true"></div>
+    <div class="wrap hero-grid">
+      <div class="copy">
+      <h1>We create visuals for your brand that help it <span class="hl">grow.</span></h1>
+      <p>3D renders and animations for cosmetic brands. Your product, shown at its best, without the cost of a photoshoot.</p>
+      <div class="row"><a class="btn" href="#contact">Message us</a><a class="btn ghost" href="#render">See our work</a></div>
+      </div>
+      <div class="stage3d" id="stage3d"></div>
+    </div>
+  </div>
+
+  <section id="services" style="padding-top:0">
+    <div class="wrap">
+      <div class="services">
+        <div><b>Product renders</b><span>Clean, accurate images for your store, listings and catalogue.</span></div>
+        <div><b>Animations</b><span>Turntables and short videos for ads, reels and product pages.</span></div>
+        <div><b>Ad visuals</b><span>Scenes and styling that match your brand colours and mood.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="render" style="padding-top:20px">
+    <div class="wrap">
+      <h2>Render</h2>
+      <p class="lead">Glass, liquid, gloss and soft light, built to match your real product.</p>
+      <figure class="frame">
+        <!-- Put your one image at renders/render.webp -->
+        <div class="media"><img src="renders/render.webp" alt="3D render of a cosmetic product" loading="lazy" onerror="this.style.display='none'"></div>
+        <p><b>Your product name.</b> Replace this line with a short description.</p>
+      </figure>
+    </div>
+  </section>
+
+  <section id="animation">
+    <div class="wrap">
+      <h2>Animation</h2>
+      <p class="lead">Motion that holds attention and shows every detail of your product.</p>
+      <figure class="frame">
+        <!-- Put your one video at renders/animation.mp4 (under 20 MB) -->
+        <div class="media"><video controls muted loop playsinline preload="metadata"><source src="renders/animation.mp4" type="video/mp4"></video></div>
+        <p><b>Your animation name.</b> Replace this line with a short description.</p>
+      </figure>
+    </div>
+  </section>
+
+  <section id="viewer">
+    <div class="wrap">
+      <h2>3D Viewer</h2>
+      <p class="lead">Explore the product from every angle. Drag to rotate, scroll or pinch to zoom.</p>
+      <figure class="frame" id="vwrap">
+        <!-- Put your Blender export at renders/product.glb (File > Export > glTF 2.0, format .glb, ideally under 10 MB) -->
+        <div class="vbox">
+          <div class="vcanvas" id="vcanvas"></div>
+          <div class="vmsg" id="vmsg"><span>Loading 3D model...</span></div>
+        </div>
+        <div class="vbar">
+          <button id="vrot" type="button" aria-pressed="true">Auto rotate</button>
+          <button id="vreset" type="button">Reset view</button>
+          <button id="vfs" type="button">Fullscreen</button>
+          <span class="tip">Drag to rotate, scroll to zoom</span>
+        </div>
+        <p><b>Your product name.</b> Replace this line with a short description.</p>
+      </figure>
+    </div>
+  </section>
+
+  <section id="projects" style="padding-top:20px">
+    <div class="wrap">
+      <h2>Projects</h2>
+      <p class="lead">A selection of cosmetic products we have brought to life.</p>
+      <div class="projects">
+        <!-- TO ADD MORE: copy one whole <figure class="project"> ... </figure> block, paste it below the last one, and change the image name and text.
+             FOR A VIDEO CARD: replace the <img ...> line with
+             <video src="renders/your-video.mp4" autoplay muted loop playsinline></video> -->
+        <figure class="project"><img src="renders/project-1.webp" alt="Project 1" loading="lazy" onerror="this.style.display='none'"><figcaption><b>Project name 1</b><span>Serum bottle</span></figcaption></figure>
+        <figure class="project"><img src="renders/project-2.webp" alt="Project 2" loading="lazy" onerror="this.style.display='none'"><figcaption><b>Project name 2</b><span>Cream jar</span></figcaption></figure>
+        <figure class="project"><img src="renders/project-3.webp" alt="Project 3" loading="lazy" onerror="this.style.display='none'"><figcaption><b>Project name 3</b><span>Lipstick</span></figcaption></figure>
+        <figure class="project"><img src="renders/project-4.webp" alt="Project 4" loading="lazy" onerror="this.style.display='none'"><figcaption><b>Project name 4</b><span>Perfume</span></figcaption></figure>
+        <figure class="project"><img src="renders/project-5.webp" alt="Project 5" loading="lazy" onerror="this.style.display='none'"><figcaption><b>Project name 5</b><span>Palette</span></figcaption></figure>
+        <figure class="project"><img src="renders/project-6.webp" alt="Project 6" loading="lazy" onerror="this.style.display='none'"><figcaption><b>Project name 6</b><span>Tube</span></figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="process">
+    <div class="wrap">
+      <h2>How it works</h2>
+      <p class="lead">Simple and fast, so you always know what happens next.</p>
+      <ol class="steps">
+        <li><b>You send</b>Photos, size and brand colours.</li>
+        <li><b>We model</b>A preview within 48 hours.</li>
+        <li><b>You review</b>Tell us what to change.</li>
+        <li><b>We deliver</b>Final files, ready to upload.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="wrap about">
+      <div class="me">
+        <!-- Put your photo at renders/me.webp (portrait, 4:5). If you skip it, this stays as a soft blue panel. -->
+        <span>Your photo</span>
+        <img src="renders/me.webp" alt="Portrait of Your Name" loading="lazy" onerror="this.style.display='none'">
+      </div>
+      <div>
+        <h2>Hi, I'm Your Name.</h2>
+        <!-- Edit these three paragraphs so they sound like you -->
+        <p class="big">I'm a 3D artist who makes product visuals for cosmetic brands, so your product looks as good on screen as it does in the hand.</p>
+        <p>I work in Blender and care about the details that make a render feel real: the glass, the liquid, and the way light slides across a label. Every project starts with understanding your brand, and you see a preview before anything is final.</p>
+        <p>Brands work with me because I keep things simple: clear updates, quick replies, and files that are ready to upload to your store, ads and social media.</p>
+        <div class="tags"><span>Blender</span><span>Product lighting</span><span>Materials and shading</span><span>Animation</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" style="padding-top:20px">
+    <div class="wrap">
+      <div class="panel">
+        <h2>Let's talk about your brand.</h2>
+        <p class="lead">Message us to chat, or book an appointment and we will go through your project together.</p>
+        <div class="row">
+          <a class="btn" href="https://wa.me/920000000000">Message on WhatsApp</a>
+          <a class="btn ghost" href="https://calendly.com/yourname">Book an appointment</a>
+          <a class="btn ghost" href="mailto:you@example.com">Email us</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap">© Your Name. 3D visuals for cosmetic brands.</div></footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/DRACOLoader.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+(function(){
+var rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* scroll progress */
+var pg=document.getElementById('prog');
+addEventListener('scroll',function(){var d=document.documentElement;pg.style.width=(d.scrollTop/(d.scrollHeight-d.clientHeight)*100)+'%'},{passive:true});
+/* reveal on scroll */
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
+document.querySelectorAll('h2,.lead,.services,.frame,.project,.steps li,.panel').forEach(function(el,i){el.classList.add('rv');el.style.transitionDelay=(i%3)*80+'ms';io.observe(el)});
+/* spotlight on cards */
+document.querySelectorAll('.project,.services div').forEach(function(c){c.addEventListener('pointermove',function(e){var b=c.getBoundingClientRect();c.style.setProperty('--mx',e.clientX-b.left+'px');c.style.setProperty('--my',e.clientY-b.top+'px')})});
+
+/* interactive 3D bottle */
+var el=document.getElementById('stage3d');
+if(!el||!window.THREE) return;
+var T=THREE,r;
+try{r=new T.WebGLRenderer({antialias:true,alpha:true})}catch(e){return}
+r.setPixelRatio(Math.min(devicePixelRatio,2));r.outputEncoding=T.sRGBEncoding;r.toneMapping=T.ACESFilmicToneMapping;r.toneMappingExposure=1.15;
+el.appendChild(r.domElement);
+var sc=new T.Scene(),cam=new T.PerspectiveCamera(30,1,.1,100);cam.position.set(0,.5,10.5);cam.lookAt(0,.45,0);
+/* studio softboxes become the reflections */
+var env=new T.Scene();env.background=new T.Color(0x070a12);
+function box(c,k,w,h,x,y,z){var m=new T.Mesh(new T.PlaneGeometry(w,h),new T.MeshBasicMaterial({color:new T.Color(c).multiplyScalar(k),side:T.DoubleSide}));m.position.set(x,y,z);m.lookAt(0,0,0);env.add(m)}
+box(0xffffff,7,9,3,0,6,3);box(0x38bdf8,6,3,9,-7,1,2);box(0xd946ef,6,3,9,7,0,-1);box(0x34d399,3,7,2,0,-4,5);box(0xffffff,4,7,7,0,1,-8);
+var pm=new T.PMREMGenerator(r);sc.environment=pm.fromScene(env,.02).texture;pm.dispose();
+function lathe(p,m){return new T.Mesh(new T.LatheGeometry(p.map(function(a){return new T.Vector2(a[0],a[1])}),96),m)}
+var g=new T.Group();sc.add(g);
+g.add(lathe([[0,-1.6],[.8,-1.6],[1,-1.55],[1.1,-1.4],[1.12,-1.2],[1.12,.7],[1.04,.98],[.7,1.2],[.42,1.36],[.38,1.7],[.34,1.7]],
+ new T.MeshPhysicalMaterial({color:0xffffff,metalness:0,roughness:.03,transmission:1,ior:1.5,clearcoat:1,clearcoatRoughness:0,envMapIntensity:1.5,side:T.DoubleSide})));
+var liq=lathe([[0,-1.46],[.9,-1.46],[1.02,-1.36],[1.05,-1.2],[1.05,.42],[.98,.6],[0,.6]],
+ new T.MeshPhysicalMaterial({color:0xff7ab8,roughness:.12,transmission:.4,clearcoat:1,envMapIntensity:1.2}));
+g.add(liq);
+var gold=new T.MeshStandardMaterial({color:0xe9c46a,metalness:1,roughness:.2,envMapIntensity:1.4});
+var cap=new T.Mesh(new T.CylinderGeometry(.46,.46,1,64),gold);cap.position.y=2.15;g.add(cap);
+var col=new T.Mesh(new T.CylinderGeometry(.5,.5,.14,64),gold);col.position.y=1.66;g.add(col);
+var ped=new T.Mesh(new T.CylinderGeometry(1.9,2,.16,96),new T.MeshStandardMaterial({color:0x101523,metalness:.7,roughness:.12}));ped.position.y=-1.7;g.add(ped);
+var ring=new T.Mesh(new T.TorusGeometry(2.15,.025,16,128),new T.MeshBasicMaterial({color:0x38bdf8}));ring.rotation.x=Math.PI/2;ring.position.y=-1.6;sc.add(ring);
+/* controls: drag to rotate, mouse tilt */
+var drag=false,px=0,ry=.6,my=0;
+el.addEventListener('pointerdown',function(e){drag=true;px=e.clientX;try{el.setPointerCapture(e.pointerId)}catch(x){}});
+el.addEventListener('pointermove',function(e){var b=el.getBoundingClientRect();my=(e.clientY-b.top)/b.height-.5;if(drag){ry+=(e.clientX-px)*.012;px=e.clientX}});
+addEventListener('pointerup',function(){drag=false});
+function size(){var w=el.clientWidth,h=el.clientHeight;if(!w||!h)return;r.setSize(w,h);cam.aspect=w/h;cam.updateProjectionMatrix()}
+new ResizeObserver(size).observe(el);size();
+var vis=true;new IntersectionObserver(function(e){vis=e[0].isIntersecting}).observe(el);
+function loop(t){requestAnimationFrame(loop);if(!vis)return;
+ if(!drag&&!rm)ry+=.006;
+ g.rotation.y=ry;g.rotation.x+=(my*.3-g.rotation.x)*.06;g.position.y=Math.sin(t*.0012)*.08;ring.rotation.z=t*.0004;
+ r.render(sc,cam)}
+requestAnimationFrame(loop);
+/* shade swatches and hint */
+var sw=document.createElement('div');sw.className='sw';
+[['#ff7ab8','Rose'],['#38bdf8','Aqua'],['#fbbf24','Gold'],['#34d399','Mint']].forEach(function(c){var b=document.createElement('button');b.style.background=c[0];b.title=c[1];b.setAttribute('aria-label','Shade '+c[1]);b.onclick=function(){liq.material.color.set(c[0])};sw.appendChild(b)});
+el.appendChild(sw);
+var h=document.createElement('div');h.className='hint';h.textContent='Drag to rotate. Pick a shade.';el.appendChild(h);
+})();
+</script>
+<script>
+(function(){
+var el=document.getElementById('vcanvas'),msg=document.getElementById('vmsg');if(!el||!msg)return;
+var tx=msg.firstElementChild;
+if(!window.THREE||!THREE.GLTFLoader||!THREE.OrbitControls){tx.textContent='The 3D viewer could not load. Please check your internet connection.';return}
+var T=THREE,r;try{r=new T.WebGLRenderer({antialias:true,alpha:true})}catch(e){tx.textContent='Your browser does not support 3D here.';return}
+r.setPixelRatio(Math.min(devicePixelRatio,2));r.outputEncoding=T.sRGBEncoding;r.toneMapping=T.ACESFilmicToneMapping;r.toneMappingExposure=1.05;
+el.appendChild(r.domElement);
+var sc=new T.Scene(),cam=new T.PerspectiveCamera(35,1,.01,200);cam.position.set(2.5,1.6,3.6);
+var env=new T.Scene();env.background=new T.Color(0x070a12);
+function box(c,k,w,h,x,y,z){var m=new T.Mesh(new T.PlaneGeometry(w,h),new T.MeshBasicMaterial({color:new T.Color(c).multiplyScalar(k),side:T.DoubleSide}));m.position.set(x,y,z);m.lookAt(0,0,0);env.add(m)}
+box(0xffffff,6,9,3,0,6,3);box(0x38bdf8,4,3,9,-7,1,2);box(0xd946ef,4,3,9,7,0,-1);box(0xffffff,4,7,7,0,1,-8);box(0xffffff,2.5,8,3,0,-3,5);
+var pm=new T.PMREMGenerator(r);sc.environment=pm.fromScene(env,.02).texture;pm.dispose();
+sc.add(new T.HemisphereLight(0xffffff,0x223355,.5));
+var cv=document.createElement('canvas');cv.width=cv.height=128;var x=cv.getContext('2d'),gr=x.createRadialGradient(64,64,0,64,64,64);gr.addColorStop(0,'rgba(0,0,0,.6)');gr.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=gr;x.fillRect(0,0,128,128);
+var sh=new T.Mesh(new T.PlaneGeometry(1,1),new T.MeshBasicMaterial({map:new T.CanvasTexture(cv),transparent:true,depthWrite:false}));sh.rotation.x=-Math.PI/2;sh.position.y=.002;sh.scale.setScalar(3);sc.add(sh);
+var ctl=new T.OrbitControls(cam,r.domElement);ctl.enableDamping=true;ctl.dampingFactor=.08;ctl.autoRotate=true;ctl.autoRotateSpeed=1.8;ctl.enablePan=false;ctl.minDistance=1;ctl.maxDistance=10;ctl.maxPolarAngle=Math.PI*.52;
+var gl=new T.GLTFLoader();
+if(T.DRACOLoader){var dl=new T.DRACOLoader();dl.setDecoderPath('https://www.gstatic.com/draco/versioned/decoders/1.4.1/');gl.setDRACOLoader(dl)}
+gl.load('renders/product.glb',function(g){
+ var m=g.scene,b=new T.Box3().setFromObject(m),sz=b.getSize(new T.Vector3()),c=b.getCenter(new T.Vector3()),k=2/Math.max(sz.x,sz.y,sz.z),grp=new T.Group();
+ m.position.sub(c);grp.add(m);grp.scale.setScalar(k);grp.position.y=sz.y*k/2;sc.add(grp);
+ sh.scale.setScalar(Math.max(sz.x,sz.z)*k*1.7);
+ ctl.target.set(0,sz.y*k/2,0);cam.position.set(2.4,sz.y*k/2+1,3.6);ctl.update();ctl.saveState();
+ msg.hidden=true;
+},function(e){if(e.lengthComputable)tx.textContent='Loading '+Math.round(e.loaded/e.total*100)+'%'},function(){
+ tx.innerHTML='Add your model as <b>renders/product.glb</b> to see it here.';
+});
+function size(){var w=el.clientWidth,h=el.clientHeight;if(!w||!h)return;r.setSize(w,h);cam.aspect=w/h;cam.updateProjectionMatrix()}
+new ResizeObserver(size).observe(el);size();
+var vis=true;new IntersectionObserver(function(e){vis=e[0].isIntersecting}).observe(el);
+(function loop(){requestAnimationFrame(loop);if(!vis)return;ctl.update();r.render(sc,cam)})();
+document.getElementById('vrot').onclick=function(){ctl.autoRotate=!ctl.autoRotate;this.setAttribute('aria-pressed',String(ctl.autoRotate))};
+document.getElementById('vreset').onclick=function(){ctl.reset()};
+document.getElementById('vfs').onclick=function(){var f=document.getElementById('vwrap');if(document.fullscreenElement){document.exitFullscreen()}else if(f.requestFullscreen){f.requestFullscreen()}};
+})();
+</script>
+</body>
+</html>
